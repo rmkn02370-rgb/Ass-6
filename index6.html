@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Grade Calculator</title>
+ 
+   <style>
+  body {
+  font-family:Verdana;
+  background-color: #c0c06f;
+}
+
+.container {
+  width: 360px;
+  margin: 50px auto;
+  padding: 20px;
+  border: 2px solid #ccc;
+  text-align: center;
+  background: rgb(121, 158, 238);
+
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  color:rgb(49, 55, 20)
+}
+
+input {
+  padding: 8px;
+  border: 2px solid gray;
+  color:rgb(66, 31, 113);
+}
+
+button {
+  padding: 10px;
+  background-color: rgb(54, 166, 54);
+  color: rgb(152, 238, 218);
+  border: none;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: rgb(14, 95, 14);
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h2 style="color: rgb(210, 82, 127);"><b>Grade Calculator</b></h2>
+
+  <form>
+    <label for="m1">TAMIL</label>
+    <input type="number" id="m1" min="0" max="100">
+
+    <label for="m2">ENGLISH</label>
+    <input type="number" id="m2" min="0" max="100">
+
+    <label for="m3">MATHS</label>
+    <input type="number" id="m3" min="0" max="100">
+
+    <label for="m4">SCIENCE</label>
+    <input type="number" id="m4" min="0" max="100">
+
+    <label for="m5">SOCIAL SCIENCE</label>
+    <input type="number" id="m5" min="0" max="100">
+
+    <button type="button" onclick="calculate()">Calculate</button>
+  </form>
+
+  <div class="result">
+    <p id="total"></p>
+    <p id="avg"></p>
+    <p id="grade"></p>
+  </div>
+</div>
+<script>
+    function calculate() {
+
+  let m1 = Number(document.getElementById("m1").value);
+  let m2 = Number(document.getElementById("m2").value);
+  let m3 = Number(document.getElementById("m3").value);
+  let m4 = Number(document.getElementById("m4").value);
+  let m5 = Number(document.getElementById("m5").value);
+
+  // Total calculation
+  
+  let total = m1 + m2 + m3 + m4 + m5;
+
+  // Average calculation
+  let avg = total / 5;
+      let result;   
+  let grade;
+
+//  Pass/Fail condition (each subject)
+  if (m1 < 40 || m2 < 40 || m3 < 40 || m4 < 40 || m5 < 40 ) {
+    result = "Fail";
+    grade = "fail"; // no grade if failed  // if < 40 is Fail
+  } else {
+    result = "Pass";
+
+//   // Grade logic (correct order)
+  if (avg >= 90) {
+    grade = "A";
+  } else if (avg >= 75) {
+    grade = "B";
+  } else if (avg >= 60) {
+    grade = "C";
+  } else if (avg >= 40) {
+    grade = "D";
+  } else {
+    grade = "Fail";
+  }
+  }
+  // Output
+  document.getElementById("total").innerText = "Total: " + total;
+  document.getElementById("avg").innerText = "Average: " + avg.toFixed(2);
+  document.getElementById("grade").innerText = "Grade: " + grade;
+}
+</script>
+</body>
+</html>
